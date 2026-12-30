@@ -1,5 +1,9 @@
 # 边做边压 Live Compact v1.4.0
 
+<p align="center">
+  <img src="docs/penro-v121-parity-matrix.png" alt="Live Compact × Penro Loop v1.2.1 跨四仓能力对齐矩阵" width="100%">
+</p>
+
 [English guide](README.en.md) · [安装](#安装) · [窗口与计费](#window-billing) · [版本变更](CHANGELOG.md)
 
 ## 全面对齐 `Penro Loop v1.2.1`（L3 升主力 + L2 退居高压无损托底 + 本地零成本模型重设计）
@@ -50,7 +54,19 @@
 - **L3 宿主 LLM 识别与缓存门禁加固（`#181/#182`、`#185`、`#170/#173`）**：修复 Profile 独立 `dsh-llm` 副本导致 L3 静默跳过的问题并新增 `l3SinceAttach` 诊断计数；修复 `priceOpening` 返回 `null` 时绕过 `maxRewriteRatio` 门禁的问题；入站归档按操作语义兼容 `dsh-ops` 直接与 PTC 纯读。
 - **设置页重构与 Web 面板体验升级（`#171/#189`、`#183/#184`、`#172`、`#186`）**：全新 4 分组设置页支持接管预设与无状态 Responses 路由可视化配置；历史冷会话显示只读「待恢复」并异步恢复统计；复用宿主菜单材质、精简按钮并将禁用开关归入高级设置。
 
-## v1.3.5 · 原生 1M 论文 §4.2 基准全量实测（arXiv:2612.27532 · DeepSeek-V4.1-Flash · 306/306 双赛道全胜）
+## v1.4.0 · Penro Loop v1.2.1 新架构原生 1M 全量实测（arXiv:2612.27532 · DeepSeek-V4.1-Flash · K3.2 Flash 终判）
+
+对齐 **`arXiv:2612.27532` §4.2 Table 3**，DeepSeek Harness + **DeepSeek-V4.1-Flash**（原生 `1,000K` 上下文窗口、`maxTokens=16,384`）完成三代版本同窗实测（`React-8` 官方 Playwright + Vitest 核验；`LongDS-145` 全部 3 组统一由 **Kimi Code `K3.2 Flash` (`temp=1`)** 同口径 XML 终判；原始结构化数据见 [`docs/benchmark-dsh-v140-1m.json`](docs/benchmark-dsh-v140-1m.json)）：
+
+- **React-8 SWE 严格二值满分从 0 破局（`0/8 → 4/8`）**：**`S3–S6` 连续 4 阶段拿下 `100.00%` 满分**、`S1 99.05% / S2 99.52%`，8 阶均分 **`88.28%`**（较原版 `26.76%` **`+61.52 pp`**）；峰值压降 **`793.2K → 633.1K (−20.2%)`**，KV 命中 **`98.58% (+0.64 pp)`**，端到端耗时比 `v1.3.5` 快 **33.6 分钟（`9,018.3s → 7,001.6s, −22.4%`）**，**`0` 次原生大压缩**。
+- **LongDS-145 零原生压缩 + 反超原版**：K3.2 Flash 同口径 **`55/145 (37.93%)`** 反超原版 **`54/145 (37.24%)`**（`fd:13 fb:24 eq:13 mv:5`），L3 升主力真实触发 **`L1=36 / L2=49 / L3=136`**，原生有损大压缩 **`1 → 0 (−100%)`**（峰值 `794.5K` 全程未触 `838.9K` 宿主线，KV `98.28%`；第 80 轮遭遇单轮模型循环消耗 133.8M / 24 次 L3 折叠亦稳守 `0` 原生压缩）。
+
+![DSH Live Compact v1.4.0 原生 1M 论文 §4.2 基准全量实测](docs/benchmark-dsh-v140-ds41flash-1m.png)
+
+<details>
+<summary>历史版本基准归档：v1.3.5 原生 1M 实测（GLM-5.3 判分 62/145 / React-8 98.08%）、v1.3.0 双模型前后端 52 题 &amp; 论文 §4.1 128K 三模型 618 轮</summary>
+
+### v1.3.5 · 原生 1M 论文 §4.2 基准全量实测（arXiv:2612.27532 · DeepSeek-V4.1-Flash · 306/306 双赛道全胜）
 
 对齐 **`arXiv:2612.27532` §4.2 Table 3**，DeepSeek Harness + **DeepSeek-V4.1-Flash**（原生 `1,000K` 上下文窗口、`maxTokens=16,384`）完成双赛道完整 `306/306` 同窗配对实测（`React-8` 16 阶段官方 Playwright + Vitest 实测打分 + `LongDS-145` 290 轮独立零温裁判 `GLM-5.3 Flash (temp=0)` XML 终判）：
 
@@ -58,9 +74,6 @@
 - **LongDS-145 准确率、总输入、墙钟耗时三杀原版**：准确率 **`60/145 (41.38%) → 62/145 (42.76%, +1.38 pp)`**（终盘 `movies 6 → 8/34`）；总输入 **`299.59M → 189.73M（−36.67%，狂省 1.10 亿 Token）`**；端到端墙钟 **`5,839.7s → 4,866.3s（−16.67%，快 16.2 分钟）`**；全集 `L1=135 / L2=103 / L3=0`，彻底根治 `v1.3.2` 的 `L3=208` 重入风暴（较旧版直省 **`−96.3%`** 输入）。
 
 ![DSH Live Compact v1.3.5 原生 1M 论文 §4.2 基准全量实测](docs/benchmark-dsh-v135-ds41flash-1m.png)
-
-<details>
-<summary>历史版本基准归档：v1.3.0 双模型前后端 52 题（未缓存 −49.0% / 0 原生）&amp; 论文 §4.1 128K 三模型 618 轮</summary>
 
 ### v1.3.0 · 双模型前后端 52 题 & 论文对齐实测（arXiv:2612.27532）
 
@@ -103,11 +116,7 @@ dsh-live-compact --version
 
 ## Penro 预设与会话控制
 
-<p align="center">
-  <img src="docs/penro-v120-parity-matrix.png" alt="Live Compact × Penro Loop v1.2.0 Capability Matrix" width="100%">
-</p>
-
-上图记录了 v1.3.2 对齐 [Penro Loop v1.2.0](https://github.com/muzhi-xie/penro-loop) 的 Tier 1 功能。当前版本的策略背景见 [arXiv:2612.27532](https://arxiv.org/abs/2612.27532)。成本倍率 λ 越高，折叠前要求的预期收益越高。
+最新版 4 仓全家族对齐 [Penro Loop v1.2.1](https://github.com/muzhi-xie/penro-loop) 的能力矩阵见文首头图（[`docs/penro-v121-parity-matrix.png`](docs/penro-v121-parity-matrix.png)），策略背景见 [arXiv:2612.27532](https://arxiv.org/abs/2612.27532)。成本倍率 λ 越高，折叠前要求的预期收益越高。
 
 | `penroPreset` | 成本与活跃工作保护 | 折叠和回读行为 |
 | --- | --- | --- |

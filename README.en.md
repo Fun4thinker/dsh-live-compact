@@ -1,6 +1,10 @@
 # DSH Live Compact v1.4.0
 
-[中文说明](README.md) · [Installation](#installation) · [Changelog and contributor credits](CHANGELOG.md)
+<p align="center">
+  <img src="docs/penro-v121-parity-matrix.png" alt="Live Compact × Penro Loop v1.2.1 4-Repo Capability Alignment Matrix" width="100%">
+</p>
+
+[中文说明](README.md) · [Installation](#installation) · [Benchmarks](#benchmarks) · [Changelog and contributor credits](CHANGELOG.md)
 
 ## Full alignment with `Penro Loop v1.2.1` — L3 takes the lead, L2 provides lossless relief under pressure, and local models pay zero rent
 
@@ -8,6 +12,17 @@
 - **Local, zero-cost and flat-rate routes keep the KV cache.** Choose `billingMode` from `auto | metered | local | flat`. Penro's `rentCost: () => 0` eliminates cloud rent for local endpoints, `$0` routes and subscriptions. `LOCAL_COMPUTE_RATES = [10, 1, 25]` estimates relative compute costs. Skipping routine L2 cuts and L3 folds avoids repeated prefill and helps preserve time to first token (TTFT) and exact details in 3D modeling and analysis. L1 still archives long outputs. Near the limit, `hardUrgent` can trigger emergency relief.
 - **#246 aligns `usableWindow` with DSH from the first request.** At 128K the defaults give 49,152 tokens on DSH 0.2/0.3 and 65,536 on 0.4. Both give 838,860 at 1M. Set `penroUsableWindow` to lower that budget. The `latest` preset again accumulates `archiveMisses` to discourage premature folds. Routine L3 uses a sublinear occupancy floor and caps the estimated cache-read rate at 10% of the input rate under automatic pricing. Each routine batch covers up to four ranges. Rent pauses for eight steps after a fold.
 - **All six community PRs are included.** Thanks to @Carvyo (#241, #242, #243), @ggfgfgf-on (#238, #244, #245), @a135309, @IThinkItsaName and @xlinshan. The release retains the session handover checks, archive write and recall safeguards, Windows file checks and linear-time reclamation under `EBUSY` (#236).
+
+## Benchmarks
+
+### v1.4.0 Native 1M Paper §4.2 Benchmark (`DeepSeek-V4.1-Flash` · K3.2 Flash Judge)
+
+Aligned with **`arXiv:2612.27532` §4.2 Table 3** (`1,000K` context window, `maxTokens=16,384`; all three arms on LongDS-145 judged uniformly by **Kimi Code `K3.2 Flash` (`temp=1`)**; full structured JSON in [`docs/benchmark-dsh-v140-1m.json`](docs/benchmark-dsh-v140-1m.json)):
+
+- **React-8 SWE**: strict binary solves jumped from **`0/8` (Stock & v1.3.5) to `4/8`** (`S3–S6` consecutive `100.00%`, `S1 99.05%`, `S2 99.52%`, mean **`88.28%`** vs Stock `26.76%` **`+61.52 pp`**), peak context **`793.2K → 633.1K (−20.2%)`**, KV hit **`98.58% (+0.64 pp)`**, **`2,017s` (`−22.4%`) faster than `v1.3.5`**, **`0`** native compactions.
+- **LongDS-145**: **`55/145 (37.93%)`** beating Stock `54/145` with **`0` native compactions (`1 → 0`)** under active L3-primary folding (`L1=36 / L2=49 / L3=136`, peak `794.5K < 838.9K`, KV `98.28%`).
+
+![DSH Live Compact v1.4.0 Native 1M Paper §4.2 Benchmark](docs/benchmark-dsh-v140-ds41flash-1m.png)
 
 ## Installation
 
